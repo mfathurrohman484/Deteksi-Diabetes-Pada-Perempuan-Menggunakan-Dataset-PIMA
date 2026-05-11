@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiaCare - Prediksi Risiko Diabetes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="left-card">
+            <div class="logo">
+                ❤️ DiaCare
+            </div>
+
+            <h1>Prediksi Risiko Diabetes</h1>
+            <p>
+                Masukkan data kesehatan pasien perempuan untuk mengetahui
+                estimasi risiko diabetes menggunakan metode ANN.
+            </p>
+
+            <div class="form-grid">
+
+                <input type="number" id="pregnancies" placeholder="Jumlah Kehamilan">
+                <input type="number" id="glucose" placeholder="Glukosa">
+                <input type="number" id="bloodpressure" placeholder="Tekanan Darah">
+                <input type="number" id="skinthickness" placeholder="Ketebalan Kulit">
+                <input type="number" id="insulin" placeholder="Kadar Insulin">
+                <input type="number" step="0.1" id="bmi" placeholder="BMI">
+                <input type="number" step="0.01" id="dpf" placeholder="Faktor Keturunan Diabetes">
+                <input type="number" id="age" placeholder="Usia">
+
+            </div>
+
+            <button onclick="predict()">Prediksi Sekarang</button>
+        </div>
+
+
+        <div class="right-card">
+            <h2>Hasil Analisis</h2>
+
+            <div id="circle" class="circle low">
+                <span id="percent">0%</span>
+            </div>
+
+            <h3 id="status">Belum Ada Prediksi</h3>
+
+            <ul id="recommendation">
+                <li>Masukkan data terlebih dahulu</li>
+            </ul>
+        </div>
+
+    </div>
+
+</body>
+</html>
